@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../cubit/fitness_state.dart';
+import '../presentation/cubit/fitness_state.dart';
 
 class SortBottomSheet extends StatelessWidget {
   final SortOption currentOption;

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../models/workout_filter_model.dart';
+import '../domain/entities/workout_filter_entity.dart';
 
 class CategoryFilterBar extends StatelessWidget {
-  final List<WorkoutFilterModel> filters;
+  final List<WorkoutFilterEntity> filters;
   final String selectedFilterId;
   final ValueChanged<String> onSelected;
 

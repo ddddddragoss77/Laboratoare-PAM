@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../models/featured_plan_model.dart';
+import '../domain/entities/featured_plan_entity.dart';
 import 'favorite_button.dart';
 
 class FeaturedPlanCard extends StatelessWidget {
-  final FeaturedPlanModel plan;
+  final FeaturedPlanEntity plan;
   final VoidCallback onActionTap;
   final VoidCallback onFavoriteTap;
 
@@ -28,7 +28,6 @@ class FeaturedPlanCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         child: Stack(
           children: [
-            // Background Network Image with Gradient Overlay
             Positioned.fill(
               child: Image.network(
                 plan.imageUrl,
@@ -53,8 +52,6 @@ class FeaturedPlanCard extends StatelessWidget {
                 ),
               ),
             ),
-
-            // Top Favorite Button
             Positioned(
               top: 12,
               right: 12,
@@ -63,8 +60,6 @@ class FeaturedPlanCard extends StatelessWidget {
                 onTap: onFavoriteTap,
               ),
             ),
-
-            // Content
             Positioned(
               bottom: 16,
               left: 16,

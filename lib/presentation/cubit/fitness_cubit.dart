@@ -1,27 +1,31 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../repository/fitness_repository.dart';
-import '../models/workout_program_model.dart';
+import '../../domain/usecases/get_fitness_data_usecase.dart';
+import '../../domain/entities/workout_program_entity.dart';
 import 'fitness_state.dart';
 
 class FitnessCubit extends Cubit<FitnessState> {
-  final FitnessRepository _repository;
+  final GetFitnessDataUseCase getFitnessDataUseCase;
 
-  FitnessCubit(this._repository) : super(FitnessInitial());
+  FitnessCubit(this.getFitnessDataUseCase) : super(FitnessInitial());
 
-  /// Loads data asynchronously from JSON repository.
+  /// Fetches data asynchronously via Clean Architecture UseCase.
   Future<void> fetchFitnessData({
     bool simulateError = false,
     bool simulateEmpty = false,
+    bool forceRemote = false,
   }) async {
     emit(FitnessLoading());
     try {
       if (simulateEmpty) {
         await Future.delayed(const Duration(milliseconds: 600));
-        emit(const FitnessEmpty(message: 'Nu există date disponibile în aplicație.'));
+        emit(const FitnessEmpty(message: 'Nu există date disponibile.'));
         return;
       }
 
-      final data = await _repository.loadFitnessData(simulateError: simulateError);
+      final data = await getFitnessDataUseCase.execute(
+        simulateError: simulateError,
+        forceRemote: forceRemote,
+      );
 
       emit(FitnessSuccess(
         header: data.header,
@@ -36,21 +40,13 @@ class FitnessCubit extends Cubit<FitnessState> {
     }
   }
 
-  /// Updates search query and recalculates filtered list or empty state.
   void updateSearchQuery(String query) {
     final currentState = state;
     if (currentState is FitnessSuccess) {
-      final newState = currentState.copyWith(searchQuery: query);
-      if (newState.filteredWorkouts.isEmpty && query.isNotEmpty) {
-        // Keep Success state with query so UI can show "No results found for X"
-        emit(newState);
-      } else {
-        emit(newState);
-      }
+      emit(currentState.copyWith(searchQuery: query));
     }
   }
 
-  /// Selects category filter (All, Pilates, Cardio, Boxing, Yoga).
   void selectFilter(String filterId) {
     final currentState = state;
     if (currentState is FitnessSuccess) {
@@ -65,7 +61,6 @@ class FitnessCubit extends Cubit<FitnessState> {
     }
   }
 
-  /// Updates current sorting option.
   void updateSortOption(SortOption option) {
     final currentState = state;
     if (currentState is FitnessSuccess) {
@@ -73,7 +68,6 @@ class FitnessCubit extends Cubit<FitnessState> {
     }
   }
 
-  /// Toggles favorite state of a workout program item.
   void toggleFavoriteWorkout(String workoutId) {
     final currentState = state;
     if (currentState is FitnessSuccess) {
@@ -88,7 +82,6 @@ class FitnessCubit extends Cubit<FitnessState> {
     }
   }
 
-  /// Toggles favorite state of a featured plan.
   void toggleFavoritePlan(String planId) {
     final currentState = state;
     if (currentState is FitnessSuccess) {
@@ -103,7 +96,6 @@ class FitnessCubit extends Cubit<FitnessState> {
     }
   }
 
-  /// Toggles favorite state of the Gym.
   void toggleFavoriteGym() {
     final currentState = state;
     if (currentState is FitnessSuccess) {
@@ -114,7 +106,6 @@ class FitnessCubit extends Cubit<FitnessState> {
     }
   }
 
-  /// Toggles expandable description for Gym details.
   void toggleGymDescription() {
     final currentState = state;
     if (currentState is FitnessSuccess) {
@@ -125,27 +116,15 @@ class FitnessCubit extends Cubit<FitnessState> {
     }
   }
 
-  /// Toggles showing favorites only.
-  void toggleFavoritesFilter() {
+  void addWorkoutProgram(WorkoutProgramEntity newWorkout) {
     final currentState = state;
     if (currentState is FitnessSuccess) {
-      emit(currentState.copyWith(
-        showFavoritesOnly: !currentState.showFavoritesOnly,
-      ));
-    }
-  }
-
-  /// Adds a new workout program to the list (allows full CRUD demonstration).
-  void addWorkoutProgram(WorkoutProgramModel newWorkout) {
-    final currentState = state;
-    if (currentState is FitnessSuccess) {
-      final updated = List<WorkoutProgramModel>.from(currentState.workoutPrograms)
+      final updated = List<WorkoutProgramEntity>.from(currentState.workoutPrograms)
         ..insert(0, newWorkout);
       emit(currentState.copyWith(workoutPrograms: updated));
     }
   }
 
-  /// Removes a workout program from the list.
   void removeWorkoutProgram(String workoutId) {
     final currentState = state;
     if (currentState is FitnessSuccess) {

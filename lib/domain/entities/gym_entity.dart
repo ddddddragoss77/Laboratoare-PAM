@@ -1,55 +1,38 @@
 import 'package:equatable/equatable.dart';
 
-class AmenityModel extends Equatable {
+class AmenityEntity extends Equatable {
   final String id;
   final String name;
   final String iconUrl;
 
-  const AmenityModel({
+  const AmenityEntity({
     required this.id,
     required this.name,
     required this.iconUrl,
   });
 
-  factory AmenityModel.fromJson(Map<String, dynamic> json) {
-    return AmenityModel(
-      id: json['id'] ?? '',
-      name: json['name'] ?? '',
-      iconUrl: json['iconUrl'] ?? '',
-    );
-  }
-
   @override
   List<Object?> get props => [id, name, iconUrl];
 }
 
-class PricingModel extends Equatable {
+class PricingEntity extends Equatable {
   final double amount;
   final String currency;
   final String period;
   final String formatted;
 
-  const PricingModel({
+  const PricingEntity({
     required this.amount,
     required this.currency,
     required this.period,
     required this.formatted,
   });
 
-  factory PricingModel.fromJson(Map<String, dynamic> json) {
-    return PricingModel(
-      amount: (json['amount'] as num?)?.toDouble() ?? 0.0,
-      currency: json['currency'] ?? '',
-      period: json['period'] ?? '',
-      formatted: json['formatted'] ?? '',
-    );
-  }
-
   @override
   List<Object?> get props => [amount, currency, period, formatted];
 }
 
-class GymModel extends Equatable {
+class GymEntity extends Equatable {
   final String id;
   final String name;
   final String location;
@@ -58,11 +41,11 @@ class GymModel extends Equatable {
   final int reviewCount;
   final String description;
   final bool descriptionExpanded;
-  final List<AmenityModel> amenities;
-  final PricingModel pricing;
+  final List<AmenityEntity> amenities;
+  final PricingEntity pricing;
   final bool isFavorite;
 
-  const GymModel({
+  const GymEntity({
     required this.id,
     required this.name,
     required this.location,
@@ -76,28 +59,11 @@ class GymModel extends Equatable {
     this.isFavorite = false,
   });
 
-  factory GymModel.fromJson(Map<String, dynamic> json) {
-    final amenitiesJson = json['amenities'] as List<dynamic>? ?? [];
-    return GymModel(
-      id: json['id'] ?? '',
-      name: json['name'] ?? '',
-      location: json['location'] ?? '',
-      heroImageUrl: json['heroImageUrl'] ?? '',
-      rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
-      reviewCount: json['reviewCount'] ?? 0,
-      description: json['description'] ?? '',
-      descriptionExpanded: json['descriptionExpanded'] ?? false,
-      amenities: amenitiesJson.map((e) => AmenityModel.fromJson(e)).toList(),
-      pricing: PricingModel.fromJson(json['pricing'] ?? {}),
-      isFavorite: false,
-    );
-  }
-
-  GymModel copyWith({
+  GymEntity copyWith({
     bool? descriptionExpanded,
     bool? isFavorite,
   }) {
-    return GymModel(
+    return GymEntity(
       id: id,
       name: name,
       location: location,

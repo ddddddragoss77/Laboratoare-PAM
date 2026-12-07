@@ -1,36 +1,29 @@
 import 'package:equatable/equatable.dart';
 
-class FeaturedPlanMetaIcons extends Equatable {
+class FeaturedPlanMetaIconsEntity extends Equatable {
   final String durationIconUrl;
   final String frequencyIconUrl;
 
-  const FeaturedPlanMetaIcons({
+  const FeaturedPlanMetaIconsEntity({
     required this.durationIconUrl,
     required this.frequencyIconUrl,
   });
-
-  factory FeaturedPlanMetaIcons.fromJson(Map<String, dynamic> json) {
-    return FeaturedPlanMetaIcons(
-      durationIconUrl: json['durationIconUrl'] ?? '',
-      frequencyIconUrl: json['frequencyIconUrl'] ?? '',
-    );
-  }
 
   @override
   List<Object?> get props => [durationIconUrl, frequencyIconUrl];
 }
 
-class FeaturedPlanModel extends Equatable {
+class FeaturedPlanEntity extends Equatable {
   final String id;
   final String title;
   final String duration;
   final String frequency;
   final String actionLabel;
   final String imageUrl;
-  final FeaturedPlanMetaIcons metaIcons;
+  final FeaturedPlanMetaIconsEntity metaIcons;
   final bool isFavorite;
 
-  const FeaturedPlanModel({
+  const FeaturedPlanEntity({
     required this.id,
     required this.title,
     required this.duration,
@@ -41,21 +34,8 @@ class FeaturedPlanModel extends Equatable {
     this.isFavorite = false,
   });
 
-  factory FeaturedPlanModel.fromJson(Map<String, dynamic> json) {
-    return FeaturedPlanModel(
-      id: json['id'] ?? '',
-      title: json['title'] ?? '',
-      duration: json['duration'] ?? '',
-      frequency: json['frequency'] ?? '',
-      actionLabel: json['actionLabel'] ?? '',
-      imageUrl: json['imageUrl'] ?? '',
-      metaIcons: FeaturedPlanMetaIcons.fromJson(json['metaIcons'] ?? {}),
-      isFavorite: false,
-    );
-  }
-
-  FeaturedPlanModel copyWith({bool? isFavorite}) {
-    return FeaturedPlanModel(
+  FeaturedPlanEntity copyWith({bool? isFavorite}) {
+    return FeaturedPlanEntity(
       id: id,
       title: title,
       duration: duration,

@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
-import '../models/header_model.dart';
-import '../models/todays_challenge_model.dart';
-import '../models/featured_plan_model.dart';
-import '../models/workout_program_model.dart';
-import '../models/workout_filter_model.dart';
-import '../models/gym_model.dart';
+import '../../domain/entities/header_entity.dart';
+import '../../domain/entities/todays_challenge_entity.dart';
+import '../../domain/entities/featured_plan_entity.dart';
+import '../../domain/entities/workout_program_entity.dart';
+import '../../domain/entities/workout_filter_entity.dart';
+import '../../domain/entities/gym_entity.dart';
 
 enum SortOption {
   none,
@@ -51,12 +51,12 @@ class FitnessEmpty extends FitnessState {
 }
 
 class FitnessSuccess extends FitnessState {
-  final HeaderModel header;
-  final TodaysChallengeModel todaysChallenge;
-  final List<FeaturedPlanModel> featuredPlans;
-  final List<WorkoutFilterModel> filters;
-  final List<WorkoutProgramModel> workoutPrograms;
-  final GymModel gym;
+  final HeaderEntity header;
+  final TodaysChallengeEntity todaysChallenge;
+  final List<FeaturedPlanEntity> featuredPlans;
+  final List<WorkoutFilterEntity> filters;
+  final List<WorkoutProgramEntity> workoutPrograms;
+  final GymEntity gym;
 
   final String searchQuery;
   final String selectedFilterId;
@@ -76,20 +76,17 @@ class FitnessSuccess extends FitnessState {
     this.showFavoritesOnly = false,
   });
 
-  /// Computes the active displayed list based on search, category filter, favorites filter, and sorting.
-  List<WorkoutProgramModel> get filteredWorkouts {
-    List<WorkoutProgramModel> result = List.from(workoutPrograms);
+  /// Computes displayed workouts list based on active filters, search & sort.
+  List<WorkoutProgramEntity> get filteredWorkouts {
+    List<WorkoutProgramEntity> result = List.from(workoutPrograms);
 
-    // Filter by Category
     if (selectedFilterId != 'all') {
       result = result.where((item) {
         final categoryLower = selectedFilterId.toLowerCase();
-        final titleLower = item.title.toLowerCase();
-        return titleLower.contains(categoryLower);
+        return item.title.toLowerCase().contains(categoryLower);
       }).toList();
     }
 
-    // Filter by Search query
     if (searchQuery.trim().isNotEmpty) {
       final queryLower = searchQuery.trim().toLowerCase();
       result = result.where((item) {
@@ -97,12 +94,10 @@ class FitnessSuccess extends FitnessState {
       }).toList();
     }
 
-    // Filter by Favorites
     if (showFavoritesOnly) {
       result = result.where((item) => item.isFavorite).toList();
     }
 
-    // Apply Sorting
     switch (sortOption) {
       case SortOption.durationAsc:
         result.sort((a, b) => a.durationMinutes.compareTo(b.durationMinutes));
@@ -126,7 +121,6 @@ class FitnessSuccess extends FitnessState {
     return result;
   }
 
-  /// Get count of favorite items across workouts, plans, and gym.
   int get totalFavoritesCount {
     int count = workoutPrograms.where((w) => w.isFavorite).length;
     count += featuredPlans.where((p) => p.isFavorite).length;
@@ -135,12 +129,12 @@ class FitnessSuccess extends FitnessState {
   }
 
   FitnessSuccess copyWith({
-    HeaderModel? header,
-    TodaysChallengeModel? todaysChallenge,
-    List<FeaturedPlanModel>? featuredPlans,
-    List<WorkoutFilterModel>? filters,
-    List<WorkoutProgramModel>? workoutPrograms,
-    GymModel? gym,
+    HeaderEntity? header,
+    TodaysChallengeEntity? todaysChallenge,
+    List<FeaturedPlanEntity>? featuredPlans,
+    List<WorkoutFilterEntity>? filters,
+    List<WorkoutProgramEntity>? workoutPrograms,
+    GymEntity? gym,
     String? searchQuery,
     String? selectedFilterId,
     SortOption? sortOption,

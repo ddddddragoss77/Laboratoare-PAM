@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../cubit/fitness_cubit.dart';
-import '../cubit/fitness_state.dart';
+import '../presentation/cubit/fitness_cubit.dart';
+import '../presentation/cubit/fitness_state.dart';
 import '../widgets/workout_card.dart';
 import '../widgets/featured_plan_card.dart';
 import '../widgets/state_views.dart';
@@ -18,7 +18,7 @@ class FavoritesScreen extends StatelessWidget {
         backgroundColor: const Color(0xFF101115),
         elevation: 0,
         title: const Text(
-          'Elemente Favorite',
+          'Elemente Favorite (Clean Arch)',
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -110,7 +110,6 @@ class FavoritesScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
               ],
-
               if (favPlans.isNotEmpty) ...[
                 const Text(
                   'Planuri Recomandate Favorite',
@@ -138,7 +137,6 @@ class FavoritesScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
               ],
-
               if (favWorkouts.isNotEmpty) ...[
                 const Text(
                   'Programe de Antrenament Favorite',

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../cubit/fitness_cubit.dart';
-import '../cubit/fitness_state.dart';
+import '../presentation/cubit/fitness_cubit.dart';
+import '../presentation/cubit/fitness_state.dart';
 import '../widgets/app_search_bar.dart';
 import '../widgets/category_filter_bar.dart';
 import '../widgets/todays_challenge_card.dart';
@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
             if (state is FitnessEmpty) {
               return EmptyStateView(
                 message: state.message,
-                actionLabel: 'Reîncarcă datele',
+                actionLabel: 'Reîncarcă datele (REST API)',
                 onAction: () => context.read<FitnessCubit>().fetchFitnessData(),
               );
             }
@@ -77,7 +77,6 @@ class _HomeScreenState extends State<HomeScreen> {
       onRefresh: () => cubit.fetchFitnessData(),
       child: CustomScrollView(
         slivers: [
-          // App Bar Header
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
@@ -109,7 +108,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   Row(
                     children: [
-                      // Favorites Button with counter badge
                       Stack(
                         children: [
                           IconButton(
@@ -155,11 +153,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
                       const SizedBox(width: 4),
-
-                      // Popup Menu to simulate all Lab core states (Loading, Error, Empty, Success)
                       PopupMenuButton<String>(
                         icon: const Icon(Icons.tune_sharp, color: Colors.white70),
-                        tooltip: 'Testare Stări Aplicație',
+                        tooltip: 'Testare Stări & REST HTTP',
                         color: const Color(0xFF1E222B),
                         onSelected: (value) {
                           if (value == 'loading') {
@@ -184,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               children: [
                                 Icon(Icons.refresh, color: Color(0xFF20C766)),
                                 SizedBox(width: 8),
-                                Text('Simulează Loading',
+                                Text('Simulează HTTP Loading',
                                     style: TextStyle(color: Colors.white)),
                               ],
                             ),
@@ -195,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               children: [
                                 Icon(Icons.error_outline, color: Colors.redAccent),
                                 SizedBox(width: 8),
-                                Text('Simulează Error',
+                                Text('Simulează HTTP Error (500)',
                                     style: TextStyle(color: Colors.white)),
                               ],
                             ),
@@ -206,7 +202,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               children: [
                                 Icon(Icons.inbox, color: Colors.orangeAccent),
                                 SizedBox(width: 8),
-                                Text('Simulează Empty',
+                                Text('Simulează Empty Response',
                                     style: TextStyle(color: Colors.white)),
                               ],
                             ),
@@ -218,7 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               children: [
                                 Icon(Icons.add_circle_outline, color: Color(0xFF20C766)),
                                 SizedBox(width: 8),
-                                Text('Adaugă Antrenament',
+                                Text('Adaugă (HTTP POST)',
                                     style: TextStyle(color: Colors.white)),
                               ],
                             ),
@@ -232,7 +228,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Search Bar
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -254,7 +249,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Today's Challenge Section
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
@@ -262,7 +256,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Gym Banner Quick Access
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -345,12 +338,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Featured Plans Title
           const SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.fromLTRB(20, 20, 20, 12),
               child: Text(
-                'Planuri Recomandate',
+                'Planuri Recomandate (REST API)',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -360,7 +352,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Featured Plans Horizontal List
           SliverToBoxAdapter(
             child: SizedBox(
               height: 220,
@@ -375,7 +366,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     onActionTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text('Planul "${plan.title}" a fost inițiat!'),
+                          content: Text('Planul "${plan.title}" a fost inițiat prin HTTP!'),
                           backgroundColor: const Color(0xFF20C766),
                         ),
                       );
@@ -387,7 +378,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Workout Programs Title & Sorting header
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
@@ -427,7 +417,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Category Filters Chips
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.only(bottom: 16),
@@ -439,7 +428,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Workout Programs List or Empty Filter View
           if (filteredWorkouts.isEmpty)
             SliverToBoxAdapter(
               child: Padding(

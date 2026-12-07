@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../models/todays_challenge_model.dart';
+import '../domain/entities/todays_challenge_entity.dart';
 
 class TodaysChallengeCard extends StatelessWidget {
-  final TodaysChallengeModel challenge;
+  final TodaysChallengeEntity challenge;
 
   const TodaysChallengeCard({
     super.key,

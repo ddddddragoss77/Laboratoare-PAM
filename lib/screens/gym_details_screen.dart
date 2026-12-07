@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../cubit/fitness_cubit.dart';
-import '../cubit/fitness_state.dart';
-import '../models/gym_model.dart';
+import '../presentation/cubit/fitness_cubit.dart';
+import '../presentation/cubit/fitness_state.dart';
+import '../domain/entities/gym_entity.dart';
 import '../widgets/favorite_button.dart';
 import '../widgets/svg_icon_widget.dart';
 
 class GymDetailsScreen extends StatelessWidget {
-  final GymModel gym;
+  final GymEntity gym;
 
   const GymDetailsScreen({super.key, required this.gym});
 
@@ -15,7 +15,6 @@ class GymDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FitnessCubit, FitnessState>(
       builder: (context, state) {
-        // Use updated gym from state if available
         final currentGym = (state is FitnessSuccess) ? state.gym : gym;
         final cubit = context.read<FitnessCubit>();
 
@@ -26,7 +25,6 @@ class GymDetailsScreen extends StatelessWidget {
               Expanded(
                 child: CustomScrollView(
                   slivers: [
-                    // Hero App Bar
                     SliverAppBar(
                       expandedHeight: 280,
                       pinned: true,
@@ -78,15 +76,12 @@ class GymDetailsScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-
-                    // Gym Details Info
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.all(20),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // Rating & Review Badge
                             Row(
                               children: [
                                 Container(
@@ -112,7 +107,7 @@ class GymDetailsScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 10),
                                 Text(
-                                  '(${currentGym.reviewCount} recenzii)',
+                                  '(${currentGym.reviewCount} recenzii REST API)',
                                   style: const TextStyle(
                                     color: Color(0xFF808A9B),
                                     fontSize: 14,
@@ -121,8 +116,6 @@ class GymDetailsScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 12),
-
-                            // Gym Name
                             Text(
                               currentGym.name,
                               style: const TextStyle(
@@ -132,8 +125,6 @@ class GymDetailsScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-
-                            // Location
                             Row(
                               children: [
                                 const Icon(Icons.location_on, color: Color(0xFF20C766), size: 18),
@@ -148,8 +139,6 @@ class GymDetailsScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 24),
-
-                            // Description Section with Expand / Collapse state
                             const Text(
                               'Despre Sala de Sport',
                               style: TextStyle(
@@ -171,7 +160,7 @@ class GymDetailsScreen extends StatelessWidget {
                                 ),
                               ),
                               secondChild: Text(
-                                '${currentGym.description}\n\nSala noastra oferă echipamente de ultimă generație, antrenori personali certificați și programe personalizate de wellness pentru performanță maximă.',
+                                '${currentGym.description}\n\nConectat la serviciu Web REST HTTP cu deserializare JSON. Echipamente moderne și servicii premium.',
                                 style: const TextStyle(
                                   color: Color(0xFF808A9B),
                                   fontSize: 14,
@@ -198,8 +187,6 @@ class GymDetailsScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 24),
-
-                            // Amenities Section
                             const Text(
                               'Facilități',
                               style: TextStyle(
@@ -248,8 +235,6 @@ class GymDetailsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-
-              // Bottom Fixed Booking Bar
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                 decoration: const BoxDecoration(
@@ -271,7 +256,7 @@ class GymDetailsScreen extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Text(
-                          'Preț abonament',
+                          'Preț abonament (REST)',
                           style: TextStyle(
                             color: Color(0xFF808A9B),
                             fontSize: 12,
@@ -302,13 +287,13 @@ class GymDetailsScreen extends StatelessWidget {
                                 Icon(Icons.check_circle, color: Color(0xFF20C766)),
                                 SizedBox(width: 8),
                                 Text(
-                                  'Rezervare Confirmată!',
+                                  'Rezervare HTTP Transmisă!',
                                   style: TextStyle(color: Colors.white, fontSize: 18),
                                 ),
                               ],
                             ),
                             content: Text(
-                              'Abonamentul la ${currentGym.name} (${currentGym.pricing.formatted}) a fost rezervat cu succes!',
+                              'Abonamentul la ${currentGym.name} (${currentGym.pricing.formatted}) a fost procesat prin HTTP POST!',
                               style: const TextStyle(color: Color(0xFF808A9B)),
                             ),
                             actions: [

@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'repository/fitness_repository.dart';
-import 'cubit/fitness_cubit.dart';
+import 'core/network/api_client.dart';
+import 'data/datasources/fitness_remote_data_source.dart';
+import 'data/datasources/fitness_local_data_source.dart';
+import 'data/repositories/fitness_repository_impl.dart';
+import 'domain/repositories/fitness_repository.dart';
+import 'domain/usecases/get_fitness_data_usecase.dart';
+import 'presentation/cubit/fitness_cubit.dart';
 import 'screens/home_screen.dart';
 
 void main() {
@@ -21,14 +26,26 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider(
-      create: (context) => FitnessRepository(),
+    // Core Network Client
+    final apiClient = ApiClient();
+
+    // Data Layer: Data Sources & Repository Implementation
+    final remoteDataSource = FitnessRemoteDataSourceImpl(apiClient: apiClient);
+    final localDataSource = FitnessLocalDataSourceImpl();
+    final FitnessRepository repository = FitnessRepositoryImpl(
+      remoteDataSource: remoteDataSource,
+      localDataSource: localDataSource,
+    );
+
+    // Domain Layer: Use Cases
+    final getFitnessDataUseCase = GetFitnessDataUseCase(repository);
+
+    return RepositoryProvider<FitnessRepository>.value(
+      value: repository,
       child: BlocProvider(
-        create: (context) => FitnessCubit(
-          context.read<FitnessRepository>(),
-        )..fetchFitnessData(),
+        create: (context) => FitnessCubit(getFitnessDataUseCase)..fetchFitnessData(),
         child: MaterialApp(
-          title: 'Laborator nr3 - Fitness App',
+          title: 'Laborator nr4 - REST & Clean Architecture',
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             useMaterial3: true,

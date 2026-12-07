@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../cubit/fitness_cubit.dart';
-import '../cubit/fitness_state.dart';
-import '../models/workout_program_model.dart';
+import '../presentation/cubit/fitness_cubit.dart';
+import '../presentation/cubit/fitness_state.dart';
+import '../domain/entities/workout_program_entity.dart';
 import '../widgets/favorite_button.dart';
 
 class WorkoutDetailsScreen extends StatelessWidget {
-  final WorkoutProgramModel workout;
+  final WorkoutProgramEntity workout;
 
   const WorkoutDetailsScreen({super.key, required this.workout});
 
@@ -14,7 +14,7 @@ class WorkoutDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FitnessCubit, FitnessState>(
       builder: (context, state) {
-        WorkoutProgramModel currentWorkout = workout;
+        WorkoutProgramEntity currentWorkout = workout;
         if (state is FitnessSuccess) {
           currentWorkout = state.workoutPrograms.firstWhere(
             (w) => w.id == workout.id,
@@ -82,7 +82,6 @@ class WorkoutDetailsScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.all(20),
@@ -122,8 +121,6 @@ class WorkoutDetailsScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 16),
-
-                            // Metric Cards
                             Row(
                               children: [
                                 Expanded(
@@ -192,9 +189,8 @@ class WorkoutDetailsScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 28),
-
                             const Text(
-                              'Etapele Antrenamentului',
+                              'Etapele Antrenamentului (REST Clean Arch)',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 18,
@@ -202,7 +198,6 @@ class WorkoutDetailsScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 12),
-
                             _buildExerciseStepTile('1', 'Încălzire și Stretches', '5 minute'),
                             _buildExerciseStepTile('2', 'Setul Principal de Exerciții', '${currentWorkout.durationMinutes - 10} minute'),
                             _buildExerciseStepTile('3', 'Relaxare și Recompresie', '5 minute'),
@@ -213,8 +208,6 @@ class WorkoutDetailsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-
-              // Fixed Bottom Button
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: const BoxDecoration(
@@ -228,7 +221,7 @@ class WorkoutDetailsScreen extends StatelessWidget {
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text('Sesiunea "${currentWorkout.title}" a început! Spor la mișcare!'),
+                          content: Text('Sesiunea "${currentWorkout.title}" a fost pornită via Clean Architecture!'),
                           backgroundColor: const Color(0xFF20C766),
                         ),
                       );

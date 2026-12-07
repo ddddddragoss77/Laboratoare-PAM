@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../models/workout_program_model.dart';
+import '../domain/entities/workout_program_entity.dart';
 import 'favorite_button.dart';
 
 class WorkoutCard extends StatelessWidget {
-  final WorkoutProgramModel workout;
+  final WorkoutProgramEntity workout;
   final VoidCallback onTap;
   final VoidCallback onFavoriteTap;
   final VoidCallback? onDeleteTap;
@@ -32,7 +32,6 @@ class WorkoutCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              // Image container with Pro badge
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: SizedBox(
@@ -81,8 +80,6 @@ class WorkoutCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 14),
-
-              // Title and metrics
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,8 +117,6 @@ class WorkoutCard extends StatelessWidget {
                   ],
                 ),
               ),
-
-              // Actions: Favorite + optional Delete
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

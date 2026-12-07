@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../models/workout_program_model.dart';
+import '../domain/entities/workout_program_entity.dart';
 
 class AddWorkoutDialog extends StatefulWidget {
-  final ValueChanged<WorkoutProgramModel> onAdd;
+  final ValueChanged<WorkoutProgramEntity> onAdd;
 
   const AddWorkoutDialog({super.key, required this.onAdd});
 
@@ -85,7 +85,7 @@ class _AddWorkoutDialogState extends State<AddWorkoutDialog> {
             ),
             const SizedBox(height: 12),
             SwitchListTile(
-              activeColor: const Color(0xFF20C766),
+              activeTrackColor: const Color(0xFF20C766),
               title: const Text('Antrenament PRO', style: TextStyle(color: Colors.white)),
               value: _isPro,
               onChanged: (val) => setState(() => _isPro = val),
@@ -111,14 +111,14 @@ class _AddWorkoutDialogState extends State<AddWorkoutDialog> {
             final calories = int.tryParse(_caloriesController.text) ?? 200;
             final duration = int.tryParse(_durationController.text) ?? 45;
 
-            final newWorkout = WorkoutProgramModel(
+            final newWorkout = WorkoutProgramEntity(
               id: 'custom_${DateTime.now().millisecondsSinceEpoch}',
               title: title,
               calories: calories,
               durationMinutes: duration,
               isPro: _isPro,
               imageUrl: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=85',
-              icons: const WorkoutIcons(
+              icons: const WorkoutIconsEntity(
                 caloriesIconUrl: '',
                 durationIconUrl: '',
               ),
