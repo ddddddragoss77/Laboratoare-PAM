@@ -10,38 +10,46 @@ abstract class FitnessRemoteDataSource {
 class FitnessRemoteDataSourceImpl implements FitnessRemoteDataSource {
   final ApiClient apiClient;
 
-  // Endpoint REST API (e.g. mockapi, jsonplaceholder or live API)
-  final String apiUrl;
+  final String feedUrl;
+  final String detailsUrl;
 
   FitnessRemoteDataSourceImpl({
     required this.apiClient,
-    this.apiUrl = 'https://api.jsonbin.io/v3/b/65b12345678', // Example REST API URL
+    this.feedUrl = 'https://test-api-jlbn.onrender.com/lab2026/v3/feed',
+    this.detailsUrl = 'https://test-api-jlbn.onrender.com/lab2026/v3/feed/details',
   });
 
   @override
   Future<FitnessDataModel> getFitnessDataFromRemote() async {
-    try {
-      final responseJson = await apiClient.get(apiUrl);
+    final responses = await Future.wait([
+      apiClient.get(feedUrl),
+      apiClient.get(detailsUrl),
+    ]);
 
-      Map<String, dynamic> jsonMap;
-      if (responseJson is Map<String, dynamic>) {
-        jsonMap = responseJson.containsKey('record')
-            ? responseJson['record'] as Map<String, dynamic>
-            : responseJson;
-      } else {
-        jsonMap = json.decode(responseJson.toString());
-      }
+    final feedJson = responses[0] is Map<String, dynamic>
+        ? responses[0] as Map<String, dynamic>
+        : json.decode(responses[0].toString()) as Map<String, dynamic>;
 
-      return FitnessDataModel.fromJson(jsonMap);
-    } catch (e) {
-      // If remote HTTP API is unreachable or fails, propagate error or handle in repository
-      rethrow;
-    }
+    final detailsJson = responses[1] is Map<String, dynamic>
+        ? responses[1] as Map<String, dynamic>
+        : json.decode(responses[1].toString()) as Map<String, dynamic>;
+
+    final combinedJson = <String, dynamic>{
+      ...feedJson,
+      ...detailsJson,
+    };
+
+    return FitnessDataModel.fromJson(combinedJson);
   }
 
   @override
   Future<bool> postWorkoutProgramToRemote(Map<String, dynamic> workoutData) async {
-    final response = await apiClient.post(apiUrl, body: workoutData);
-    return response != null;
+    try {
+      final response = await apiClient.post(feedUrl, body: workoutData);
+      return response != null;
+    } catch (_) {
+      return false;
+    }
   }
 }
+

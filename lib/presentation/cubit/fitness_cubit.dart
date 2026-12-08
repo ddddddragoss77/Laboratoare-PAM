@@ -12,7 +12,7 @@ class FitnessCubit extends Cubit<FitnessState> {
   Future<void> fetchFitnessData({
     bool simulateError = false,
     bool simulateEmpty = false,
-    bool forceRemote = false,
+    bool forceRemote = true,
   }) async {
     emit(FitnessLoading());
     try {

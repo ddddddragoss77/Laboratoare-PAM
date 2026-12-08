@@ -12,7 +12,7 @@ class ApiClient {
     try {
       final response = await client
           .get(Uri.parse(url), headers: headers ?? {'Content-Type': 'application/json'})
-          .timeout(const Duration(seconds: 10));
+          .timeout(const Duration(seconds: 60));
 
       return _handleResponse(response);
     } catch (e) {
@@ -30,7 +30,7 @@ class ApiClient {
             headers: headers ?? {'Content-Type': 'application/json'},
             body: json.encode(body),
           )
-          .timeout(const Duration(seconds: 10));
+          .timeout(const Duration(seconds: 60));
 
       return _handleResponse(response);
     } catch (e) {

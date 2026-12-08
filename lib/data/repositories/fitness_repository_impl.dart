@@ -15,24 +15,18 @@ class FitnessRepositoryImpl implements FitnessRepository {
   @override
   Future<FitnessDataEntity> getFitnessData({
     bool simulateError = false,
-    bool forceRemote = false,
+    bool forceRemote = true,
   }) async {
-    // Simulate network delay for state management testing
-    await Future.delayed(const Duration(milliseconds: 700));
-
     if (simulateError) {
       throw Exception('Eroare HTTP 500: Serverul Web nu a răspuns la solicitare.');
     }
 
     try {
-      if (forceRemote) {
-        return await remoteDataSource.getFitnessDataFromRemote();
-      } else {
-        // Fallback to local asset JSON parsing (REST structure compliant)
-        return await localDataSource.getFitnessDataFromAssets();
-      }
+      return await remoteDataSource.getFitnessDataFromRemote();
     } catch (e) {
-      // Automatic fallback if remote API is down
+      if (forceRemote) {
+        rethrow;
+      }
       return await localDataSource.getFitnessDataFromAssets();
     }
   }

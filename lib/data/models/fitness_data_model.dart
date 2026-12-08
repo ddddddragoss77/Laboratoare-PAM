@@ -24,8 +24,12 @@ class FitnessDataModel extends FitnessDataEntity {
         );
 
   factory FitnessDataModel.fromJson(Map<String, dynamic> json) {
-    final homePage = json['fitnessHomePage'] ?? {};
-    final gymDetails = json['fitnessGymDetailsPage'] ?? {};
+    final Map<String, dynamic> homePage = (json['fitnessHomePage'] is Map<String, dynamic>)
+        ? json['fitnessHomePage'] as Map<String, dynamic>
+        : json;
+    final Map<String, dynamic> gymDetails = (json['fitnessGymDetailsPage'] is Map<String, dynamic>)
+        ? json['fitnessGymDetailsPage'] as Map<String, dynamic>
+        : json;
 
     final header = HeaderModel.fromJson(homePage['header'] ?? {});
     final todaysChallenge = TodaysChallengeModel.fromJson(homePage['todaysChallenge'] ?? {});

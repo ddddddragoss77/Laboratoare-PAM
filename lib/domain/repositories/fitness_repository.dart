@@ -4,7 +4,7 @@ abstract class FitnessRepository {
   /// Fetches fitness data via REST Web Service HTTP API or local JSON fallback.
   Future<FitnessDataEntity> getFitnessData({
     bool simulateError = false,
-    bool forceRemote = false,
+    bool forceRemote = true,
   });
 
   /// Transmits new workout program entity over REST HTTP POST.

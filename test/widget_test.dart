@@ -1,30 +1,43 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:lab3/main.dart';
+import 'package:lab3/core/network/api_client.dart';
+import 'package:lab3/data/datasources/fitness_remote_data_source.dart';
+import 'package:lab3/data/datasources/fitness_local_data_source.dart';
+import 'package:lab3/data/repositories/fitness_repository_impl.dart';
+import 'package:lab3/domain/usecases/get_fitness_data_usecase.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('Clean Architecture & REST API Tests', () {
+    test('FitnessRemoteDataSource URLs are configured correctly', () {
+      final apiClient = ApiClient();
+      final remoteDataSource = FitnessRemoteDataSourceImpl(apiClient: apiClient);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      expect(remoteDataSource.feedUrl, 'https://test-api-jlbn.onrender.com/lab2026/v3/feed');
+      expect(remoteDataSource.detailsUrl, 'https://test-api-jlbn.onrender.com/lab2026/v3/feed/details');
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('FitnessRepositoryImpl delegates execution to GetFitnessDataUseCase', () {
+      final apiClient = ApiClient();
+      final remoteDataSource = FitnessRemoteDataSourceImpl(apiClient: apiClient);
+      final localDataSource = FitnessLocalDataSourceImpl();
+      final repository = FitnessRepositoryImpl(
+        remoteDataSource: remoteDataSource,
+        localDataSource: localDataSource,
+      );
+      final useCase = GetFitnessDataUseCase(repository);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+      expect(useCase.repository, repository);
+    });
+      test('Date reale din API: feed + details sunt deserializate in entitati', () async {
+      final remote = FitnessRemoteDataSourceImpl(apiClient: ApiClient());
+      final data = await remote.getFitnessDataFromRemote();
+
+      expect(data.header.greeting, isNotEmpty);
+      expect(data.todaysChallenge.total, greaterThan(0));
+      expect(data.featuredPlans, isNotEmpty);
+      expect(data.filters, isNotEmpty);
+      expect(data.workoutPrograms, isNotEmpty);
+      expect(data.gym.name, isNotEmpty);
+      expect(data.gym.amenities, isNotEmpty);
+    }, timeout: const Timeout(Duration(seconds: 120)));
   });
 }

@@ -8,7 +8,7 @@ class GetFitnessDataUseCase {
 
   Future<FitnessDataEntity> execute({
     bool simulateError = false,
-    bool forceRemote = false,
+    bool forceRemote = true,
   }) {
     return repository.getFitnessData(
       simulateError: simulateError,
