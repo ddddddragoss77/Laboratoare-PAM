@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:http/http.dart' as http;
 import '../errors/exceptions.dart';
 
@@ -9,13 +10,18 @@ class ApiClient {
 
   /// Performs an HTTP GET request and returns decoded JSON.
   Future<dynamic> get(String url, {Map<String, String>? headers}) async {
+    final stopwatch = Stopwatch()..start();
+    debugPrint('[API] GET $url ...');
     try {
       final response = await client
           .get(Uri.parse(url), headers: headers ?? {'Content-Type': 'application/json'})
           .timeout(const Duration(seconds: 60));
 
+      debugPrint('[API] ${response.statusCode} $url '
+          '(${response.body.length} bytes, ${stopwatch.elapsedMilliseconds} ms)');
       return _handleResponse(response);
     } catch (e) {
+      debugPrint('[API] EROARE $url -> $e');
       if (e is ServerException) rethrow;
       throw NetworkException('Eroare la comunicarea prin HTTP REST API: $e');
     }
